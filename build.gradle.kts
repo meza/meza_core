@@ -32,6 +32,10 @@ stonecutter {
     replacements.string(stonecutter.current.parsed >= "26.2") {
         replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
     }
+    replacements.string(stonecutter.current.parsed >= "26.4") {
+        replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
+        replace("RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA", "GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA")
+    }
 }
 
 if (isTesting) {

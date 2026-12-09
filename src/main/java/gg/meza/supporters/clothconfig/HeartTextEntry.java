@@ -5,10 +5,10 @@ import me.shedaniel.clothconfig2.gui.AbstractConfigScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.Style;
@@ -32,8 +32,15 @@ public class HeartTextEntry extends AbstractConfigListEntry<Void> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor drawContext, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean isHovered, float delta) {
+    //? if >= 26.4 {
+    public void extractRenderState(GuiGraphicsExtractor drawContext, int index, int y, int x, int entryWidth, int entryHeight, boolean isHovered) {
+        super.extractRenderState(drawContext, index, y, x, entryWidth, entryHeight, isHovered);
+        int mouseX = drawContext.mouseX();
+        int mouseY = drawContext.mouseY();
+    //?} else {
+    /*public void extractRenderState(GuiGraphicsExtractor drawContext, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean isHovered, float delta) {
         super.extractRenderState(drawContext, index, y, x, entryWidth, entryHeight, mouseX, mouseY, isHovered, delta);
+    *///?}
         lastRenderY = y;
         Font textRenderer = Minecraft.getInstance().font;
         int heartSize = 9;
@@ -73,7 +80,7 @@ public class HeartTextEntry extends AbstractConfigListEntry<Void> {
         drawContext.pose().translate(x + 4.5f, y + 4.5f);
         drawContext.pose().scale(scale, scale);
         drawContext.pose().translate(-4.5f, -4.5f);
-        drawContext.blit(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA, ICONS_TEXTURE, 0, 0, 0, 0, 9, 9, 9, 9);
+        drawContext.blit(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA, ICONS_TEXTURE, 0, 0, 0, 0, 9, 9, 9, 9);
         drawContext.pose().popMatrix();
     }
 
